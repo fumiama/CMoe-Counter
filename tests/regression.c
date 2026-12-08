@@ -489,6 +489,14 @@ static void test_corruption(void) {
     const size_t sizes[] = {1, 6, 3, 5, 3, 5, 8, 6, 11};
     for (size_t i = 0; i < sizeof(sizes) / sizeof(*sizes); ++i)
         check_corruption(malformed[i], sizes[i]);
+    const unsigned char interrupted_record[] = {
+        0x44, 0x40, 0x03, 'r', 'v',
+        0x44, 0x40, 0x07, 'c', 'h', 'a', 't', 't', 't', 's',
+        0x04, 0x03, 0xd7, 0x1f, 0x1d,
+        0x44, 0x40, 0x09, 'g', 'p', 't', 's', 'o', 'v', 'i', 't', 's',
+        0x04, 0x03, 0xd9, 0x91, 0x01
+    };
+    check_corruption(interrupted_record, sizeof(interrupted_record));
     unsigned char oversized[69] = {68, 64, 64};
     memset(oversized + 3, 'x', 64);
     oversized[67] = 4;
