@@ -5,11 +5,9 @@ RUN apk update && apk add gcc g++ cmake automake autoconf libtool make linux-hea
 WORKDIR /build
 
 RUN git clone --depth=1 https://github.com/fumiama/simple-protobuf.git \
-  && cd simple-protobuf \
-  && mkdir build \
-  && cd build \
-  && cmake .. \
-  && make install
+  && cmake -S simple-protobuf -B simple-protobuf/build -DBUILD_TESTING=OFF \
+  && cmake --build simple-protobuf/build \
+  && cmake --install simple-protobuf/build
 
 RUN rm -rf *
 
@@ -37,7 +35,7 @@ COPY ./CMakeLists.txt .
 
 RUN mkdir build \
   && cd build \
-  && cmake -DBUILD=docker .. \
+  && cmake -DBUILD=docker -DBUILD_TESTING=OFF .. \
   && make install
 
 FROM alpine:latest
@@ -52,6 +50,7 @@ RUN chmod +x /data/c302
 
 WORKDIR /data
 COPY ./assets/favicon.ico .
+COPY ./assets/favicon.png .
 COPY ./assets/index.html .
 COPY ./assets/style.css .
 

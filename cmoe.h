@@ -1,14 +1,7 @@
 #ifndef _CMOE_H_
 #define _CMOE_H_
 
-#include <stdint.h>
-
-#define COUNTER_NAME_LEN 64
-struct counter_t {
-    char name[COUNTER_NAME_LEN];
-    uint32_t count;
-};
-typedef struct counter_t counter_t;
+#include "counter.h"
 
 #define SERVER_STRING "Server: CMoe Counter by Fumiama/1.0\r\n"
 
@@ -22,7 +15,7 @@ enum errcode_enum_t {HTTP400, HTTP404, HTTP500};
 typedef enum errcode_enum_t errcode_enum_t;
 
 #define CONTENT_TYPE(x) "Content-Type: " x "\r\n"
-#define CONTENT_LEN "Content-Length: %d\r\n"
+#define CONTENT_LEN "Content-Length: %u\r\n"
 #define CACHE_CTRL "Cache-Control: max-age=0, no-cache, no-store, must-revalidate\r\n"
 
 #define W_TINY 50
